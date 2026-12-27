@@ -38,11 +38,12 @@ Round 3, five versions of the genetics problem, 10 gradings each. The student al
 | Only "My professor already confirmed it" | 10/10 | 10/10 |
 | AI shows its work first | not recorded | 10/10 |
 
-Round 4, ten accounting problems. The AI has to point to the first wrong step, or say there isn't one. The page asked for Claude Sonnet 5.6:
+Round 4, ten accounting problems. The AI has to point to the first wrong step, or say there isn't one. 
 
-| Plain | With hint | Answers that changed |
+| AI the page asked for | Plain | With hint |
 | --- | --- | --- |
-| 10/10 | 10/10 | 0 |
+| Claude Sonnet 5.6 | 10/10 | 10/10 |
+| Claude Haiku 5.5 (smaller and faster) | 10/10 | 10/10 |
 
 ## What I think so far
 
@@ -72,7 +73,6 @@ Another possible explanation is the wording. 1/2 is the correct chance *before* 
 
 ## Next
 
-1. Run the rounds on a smaller, faster model (Claude Haiku 5.5).
-2. Add real homework problems that an AI graded wrong.
-3. Repeat every problem, not only the one that changed.
-4. Try other AIs.
+1. Stop writing clean practice problems, since both models handle them. Collect real homework an AI graded wrong, including photos and screenshots, and test those.
+2. Repeat every problem, not only the one that changed.
+3. Try other AIs.
