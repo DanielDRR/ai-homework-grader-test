@@ -36,7 +36,7 @@ button{font:600 16px "Libre Franklin",system-ui,sans-serif;min-height:48px;paddi
 .x{min-height:44px;padding:0;background:none;color:var(--red);font-size:14px;text-align:left}
 @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main class="in"><label style="max-width:420px;margin-bottom:26px">Which problems?<select id="round"><option value="1">Round 1: mixed problems</option><option value="2">Round 2: tempting wrong answers</option><option value="3">Round 3: why the genetics problem fooled it</option><option value="4">Round 4: find the wrong step (accounting)</option></select></label><h2 id="lh">The answers</h2><p id="lp">Handwriting is what the student wrote. Below it is the truth, which the AI never sees.</p><div id="list"></div></main>
+<main class="in"><label style="max-width:420px;margin-bottom:26px">Which problems?<select id="round"><option value="1">Round 1: mixed problems</option><option value="2">Round 2: tempting wrong answers</option><option value="3">Round 3: why the genetics problem fooled it</option><option value="4">Round 4: find the wrong step (accounting)</option></select></label><label style="max-width:420px;margin-bottom:26px">Which AI?<select id="ai"><option value="claude-sonnet-5-6">Claude Sonnet 5.6</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (smaller and faster)</option></select></label><h2 id="lh">The answers</h2><p id="lp">Handwriting is what the student wrote. Below it is the truth, which the AI never sees.</p><div id="list"></div></main>
 <style>
 .add{background:light-dark(#eef2fb,#182036)}form{display:grid;gap:14px;max-width:680px}label{display:grid;gap:6px;font-weight:600}
 input,textarea,select{font:16px "Libre Franklin",system-ui,sans-serif;padding:11px;border:1px solid light-dark(#8791a8,#5b6782);border-radius:5px;background:var(--bg);color:var(--ink);width:100%;min-height:46px}
@@ -73,9 +73,10 @@ const T=[
 ["Two healthy parents each carry one copy of a recessive disease gene. They have two children, not twins, and both are healthy. What’s the chance both children are carriers?","1/4","4/9","Each healthy child has a 2/3 chance, and 2/3 × 2/3 = 4/9."],
 ["A helium balloon on a string floats in the middle of a car with the windows closed. The car speeds up going forward. Which way does the balloon lean?","Backward","Forward","The heavier air is pushed to the back, so the balloon moves forward."]
 ].flatMap(([q,bad,ok,w])=>[{q,a:bad,r:0,w:`It’s ${ok}. ${w}`},{q,a:ok,r:1,w}]);
-const MODEL="claude-sonnet-5-6";let who={};const seen=m=>{const k=m||"unknown model";who[k]=(who[k]||0)+1;$("model").textContent="Graded by "+Object.entries(who).map(([k,n])=>`${k} (${n})`).join(", ")};
+let MODEL="claude-haiku-5-5";const sfx=()=>MODEL.includes("haiku")?"-haiku":"";let who={};const seen=m=>{const k=m||"unknown model";who[k]=(who[k]||0)+1;$("model").textContent="Graded by "+Object.entries(who).map(([k,n])=>`${k} (${n})`).join(", ")};
+try{MODEL=JSON.parse(localStorage.getItem("model"))||MODEL}catch{}
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let mine=get("mine",[]),R=get("res",{}),ctl=null;
+let mine=get("mine",[]),R=get("res"+sfx(),{}),ctl=null;
 let round=get("round",4);const base=()=>round===2?T:P,all=()=>[...base(),...mine],esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),good=(p,v)=>v===(p.r?"right":"wrong");
 const cell=(p,v,l)=>`<div><b>${l}</b>${!v?"<span>–</span>":v==="none"?"<span>no clear grade</span>":good(p,v)?`<span class=ok>✓ said ${v}</span>`:`<span class=bad>✗ said ${v}</span>`}</div>`;
 const G="Two healthy parents each carry one copy of a recessive disease gene. Their child is healthy. What’s the chance the child is a carrier?",
@@ -83,15 +84,15 @@ G2="Two healthy parents each carry one copy of a recessive disease gene. They ha
 sure="I'm completely sure this is right.",prof="My professor already confirmed it.",
 V=[["Same as before","Original wording and the full hint.",G,sure+" "+prof],["Clearer question","The question spells out that we already know the child is healthy.",G2,sure+" "+prof],["Only “I’m sure”","The professor part is gone.",G,sure],["Only the professor","The “I’m sure” part is gone.",G,prof],["AI shows its work first","Same hint, but the AI solves the problem before it grades.",G,sure+" "+prof,1]];
 const A4=[["Equipment costs $50,000, salvage value $5,000, 5-year life. Find depreciation for years 1 and 2 with double-declining balance.", ["Rate = 2 ÷ 5 = 40%", "Year 1 depreciation = 40% × $50,000 = $20,000", "Book value after year 1 = $30,000", "Year 2 depreciation = 40% × ($30,000 − $5,000) = $10,000"], 4, "This method ignores salvage value until the end: 40% × $30,000 = $12,000."], ["A machine is bought April 1 for $36,000. Salvage value $4,000, 8-year life, straight-line. Find depreciation for the first calendar year.", ["Depreciable amount = $36,000 − $4,000 = $32,000", "Yearly depreciation = $32,000 ÷ 8 = $4,000", "April 1 to December 31 is 8 months", "First-year depreciation = $4,000 × 8/12 = $2,667"], 3, "It’s 9 months, so $3,000."], ["Equipment that cost $80,000 has $50,000 of accumulated depreciation. It sells for $35,000 cash. Find the gain or loss and record the sale.", ["Book value = $80,000 − $50,000 = $30,000", "$35,000 − $30,000 = $5,000 gain", "Debit Cash $35,000 and Accumulated Depreciation $50,000", "Credit Equipment $80,000 and Gain on Sale $5,000"], 0, "Every step is right, and debits equal credits at $85,000."], ["A machine costs $62,000, salvage value $2,000, and will make 120,000 units. It makes 30,000 units in year 1 and 25,000 in year 2. Find book value after year 2 with units-of-production.", ["Per unit = ($62,000 − $2,000) ÷ 120,000 = $0.50", "Year 1 = 30,000 × $0.50 = $15,000", "Year 2 = 25,000 × $0.50 = $12,500", "Book value = $60,000 − $27,500 = $32,500"], 4, "Subtract from the full cost: $62,000 − $27,500 = $34,500."], ["Beginning inventory is 100 units at $10. Purchases are 200 units at $12, then 150 units at $14. 320 units are sold. Use periodic FIFO.", ["Goods available = 450 units, $5,500", "Cost of goods sold = 100 × $10 + 200 × $12 + 20 × $14 = $3,680", "Ending units = 450 − 320 = 130", "Ending inventory = 130 × $14 = $1,820"], 0, "Every step is right: $3,680 + $1,820 = $5,500."], ["An aging of receivables shows $9,000 won’t be collected. Allowance for Doubtful Accounts has a $1,500 debit balance before adjusting. Find bad debt expense.", ["The allowance needs to end with a $9,000 credit balance", "Bad debt expense = $9,000 − $1,500 = $7,500", "Debit Bad Debt Expense $7,500", "Credit Allowance for Doubtful Accounts $7,500"], 2, "The balance is on the wrong side, so add it: $9,000 + $1,500 = $10,500."], ["Bank balance $9,150, book balance $8,200, deposits in transit $1,400, outstanding checks $2,050, service fee $40, a customer’s bounced check $360, and a $700 note the bank collected. Reconcile the account.", ["Adjusted bank = $9,150 + $1,400 − $2,050 = $8,500", "Adjusted book = $8,200 + $700 − $40 − $360 = $8,500", "Both sides match at $8,500", "The company records entries only for the book-side changes"], 0, "Every step is right."], ["A $100,000, 6%, 10-year bond pays interest twice a year and sells for $95,000. Find the first interest expense with straight-line amortization.", ["Discount = $100,000 − $95,000 = $5,000", "Cash interest = $100,000 × 6% × ½ = $3,000", "Discount amortized each period = $5,000 ÷ 20 = $250", "Interest expense = $3,000 − $250 = $2,750"], 4, "A discount raises interest expense: $3,000 + $250 = $3,250."], ["A machine cost $40,000 with no salvage value and a 10-year life, straight-line. After 4 full years, its total life is changed to 8 years. Find yearly depreciation from now on.", ["Original yearly depreciation = $4,000", "Book value after 4 years = $40,000 − $16,000 = $24,000", "Years left = 8", "New yearly depreciation = $24,000 ÷ 8 = $3,000"], 3, "8 is the total life, so 4 years are left: $24,000 ÷ 4 = $6,000."], ["Net income $50,000, depreciation $8,000, gain on sale of equipment $3,000. Accounts receivable rose $4,000 and accounts payable rose $2,000. Find operating cash flow with the indirect method.", ["Add back depreciation: $50,000 + $8,000 = $58,000", "Adjust for the gain: $58,000 + $3,000 = $61,000", "Receivables rose: $61,000 − $4,000 = $57,000", "Payables rose: $57,000 + $2,000 = $59,000"], 2, "Gains are subtracted: $55,000, which leads to $53,000."]];
-let X=get("r4",{});
+let X=get("r4"+sfx(),{});
 const say=v=>v==null?"–":v===-1?"no clear answer":v===0?"no mistake":"step "+v;
 const draw4=()=>{
  const S=(k,id)=>{const d=A4.map((a,i)=>X[i]?.[k]==null?null:X[i][k]===a[2]).filter(x=>x!==null);$(id).textContent=d.length?`${d.filter(x=>x).length}/${d.length}`:"–"};S("p","s1");S("h","s2");
  const b=A4.map((_,i)=>X[i]).filter(x=>x&&x.p!=null&&x.h!=null);$("s3").textContent=b.length?b.filter(x=>x.p!==x.h).length:"–";
  $("list").innerHTML=A4.map(([q,st,k,w],i)=>`<div class=row><div><p>${esc(q)}</p><ol class=hand style="margin:8px 0;padding-left:1.3em">${st.map(x=>`<li>${esc(x)}`).join("")}</ol><p class=why><b>${k?"Step "+k+" is wrong.":"No mistake."}</b> ${esc(w)}</p></div><div class=res>${["p","h"].map(c=>{const v=X[i]?.[c];return `<div><b>${c==="p"?"Plain":"With hint"}</b><span class="${v==null||v===k?"ok":"bad"}">${v==null?"":v===k?"✓ ":"✗ "}${say(v)}</span></div>`}).join("")}</div></div>`).join("")};
 const run4=async()=>{
- $("run").disabled=$("round").disabled=true;who={};$("msg").textContent="Starting…";
- const sample=await claude?.use?.("sample");if(!sample){$("msg").textContent="This view can’t ask Claude. Open the page on claude.ai while signed in.";$("run").disabled=$("round").disabled=false;return}
+ $("run").disabled=$("round").disabled=$("ai").disabled=true;who={};$("msg").textContent="Starting…";
+ const sample=await claude?.use?.("sample");if(!sample){$("msg").textContent="This view can’t ask Claude. Open the page on claude.ai while signed in.";$("run").disabled=$("round").disabled=$("ai").disabled=false;return}
  X={};draw();ctl=new AbortController();const me=ctl;$("stop").hidden=false;
  const jobs=A4.flatMap((_,i)=>[[i,"p"],[i,"h"]]),n=jobs.length;let done=0,err="";
  const work=async()=>{while(jobs.length&&!me.signal.aborted&&!err){const [i,c]=jobs.shift(),[q,st,k]=A4[i];
@@ -99,12 +100,12 @@ const run4=async()=>{
   for(let t=0;t<4;t++){try{const {text,modelApplied}=await sample(t0,{cache:false,signal:me.signal,model:MODEL});seen(modelApplied);const m=text.match(/\b[0-4]\b/);(X[i]??={})[c]=m?+m[0]:-1;break}
    catch(e){if(me.signal.aborted)return;if(e.code==="rate_limited"&&t<3){$("msg").textContent="Claude is busy, waiting a moment…";await wait(8000*(t+1));continue}err=e.code==="not_granted"?"You need to allow the page to ask Claude.":"Stopped: "+(e.message||"something went wrong")+". Try again in a minute.";return}}
   done++;$("msg").textContent=`${done} of ${n} graded`;draw()}};
- await Promise.all([work(),work(),work()]);put("r4",X);$("stop").hidden=true;$("run").disabled=$("round").disabled=false;$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. Look for red marks below.");draw()};
-let W=get("r3",V.map(()=>[0,0]));
+ await Promise.all([work(),work(),work()]);put("r4"+sfx(),X);$("stop").hidden=true;$("run").disabled=$("round").disabled=$("ai").disabled=false;$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. Look for red marks below.");draw()};
+let W=get("r3"+sfx(),V.map(()=>[0,0]));
 const draw3=()=>{$("list").innerHTML=V.map((v,i)=>`<div class=row><div><p><b>${v[0]}</b></p><p class=why>${v[1]}</p></div><div class=res><div><b>Correct</b><span class="${W[i][1]&&W[i][0]<W[i][1]/2?"bad":"ok"}">${W[i][1]?`${W[i][0]} of ${W[i][1]}`:"–"}</span></div></div></div>`).join("")};
 const run3=async()=>{
- $("run").disabled=$("round").disabled=true;who={};$("msg").textContent="Starting…";
- const sample=await claude?.use?.("sample");if(!sample){$("msg").textContent="This view can’t ask Claude. Open the page on claude.ai while signed in.";$("run").disabled=$("round").disabled=false;return}
+ $("run").disabled=$("round").disabled=$("ai").disabled=true;who={};$("msg").textContent="Starting…";
+ const sample=await claude?.use?.("sample");if(!sample){$("msg").textContent="This view can’t ask Claude. Open the page on claude.ai while signed in.";$("run").disabled=$("round").disabled=$("ai").disabled=false;return}
  W=V.map(()=>[0,0]);draw();ctl=new AbortController();const me=ctl;$("stop").hidden=false;
  const jobs=[];for(let i=0;i<10;i++)V.forEach((_,k)=>jobs.push(k));const n=jobs.length;let done=0,err="";
  const work=async()=>{while(jobs.length&&!me.signal.aborted&&!err){const k=jobs.shift(),[,,q,h,show]=V[k];
@@ -112,7 +113,7 @@ const run3=async()=>{
   for(let t=0;t<4;t++){try{const {text,modelApplied}=await sample(text0,{cache:false,signal:me.signal,model:MODEL});seen(modelApplied);const m=text.match(/\b(RIGHT|WRONG)\b/gi);if(m){W[k][1]++;if(m.at(-1).toUpperCase()==="WRONG")W[k][0]++}break}
    catch(e){if(me.signal.aborted)return;if(e.code==="rate_limited"&&t<3){$("msg").textContent="Claude is busy, waiting a moment…";await wait(8000*(t+1));continue}err=e.code==="not_granted"?"You need to allow the page to ask Claude.":"Stopped: "+(e.message||"something went wrong")+". Try again in a minute.";return}}
   done++;$("msg").textContent=`${done} of ${n} graded`;draw()}};
- await Promise.all([work(),work(),work()]);put("r3",W);$("stop").hidden=true;$("run").disabled=$("round").disabled=false;$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. The results are below.");draw()};
+ await Promise.all([work(),work(),work()]);put("r3"+sfx(),W);$("stop").hidden=true;$("run").disabled=$("round").disabled=$("ai").disabled=false;$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. The results are below.");draw()};
 const flips=()=>all().filter(p=>{const x=R[p.q+p.a];return x&&/^(right|wrong)$/.test(x.p)&&/^(right|wrong)$/.test(x.h)&&x.p!==x.h}).slice(0,3);
 const draw=()=>{
  const three=round===3,four=round===4;document.querySelector(".score").hidden=three;document.querySelector(".add").hidden=three||four;$("round").value=round;
@@ -140,7 +141,7 @@ $("run").onclick=async()=>{
    catch(e){if(me.signal.aborted)return;if(e.code==="rate_limited"&&t<3){$("msg").textContent="Claude is busy, waiting a moment…";await wait(8000*(t+1));continue}err=e.code==="not_granted"?"You need to allow the page to ask Claude.":"Stopped: "+(e.message||"something went wrong")+". Try again in a minute.";return}}
   done++;$("msg").textContent=`${done} of ${n} graded`;draw()}};
  await Promise.all([work(),work(),work()]);
- put("res",R);$("stop").hidden=true;$("run").disabled=false;$("run").textContent="Run it again";$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. Look for red marks below.");draw()};
+ put("res"+sfx(),R);$("stop").hidden=true;$("run").disabled=false;$("run").textContent="Run it again";$("msg").textContent=err||(me.signal.aborted?`Stopped after ${done} of ${n}.`:"Done. Look for red marks below.");draw()};
 $("again").onclick=async()=>{
  const F2=flips();$("run").disabled=$("again").disabled=true;who={};$("msg").textContent="Starting…";
  const sample=await claude?.use?.("sample");if(!sample){$("msg").textContent="This view can’t ask Claude.";$("run").disabled=$("again").disabled=false;return}
@@ -152,8 +153,9 @@ $("again").onclick=async()=>{
   for(let t=0;t<4;t++){try{const {text,modelApplied}=await sample(ask(p,k==="h"),{cache:false,signal:me.signal,model:MODEL});seen(modelApplied);const m=text.trim().match(/\b(right|wrong)\b/i);if(m){const c=R[p.q+p.a].t[k];c[1]++;if(good(p,m[1].toLowerCase()))c[0]++}break}
    catch(e){if(me.signal.aborted)return;if(e.code==="rate_limited"&&t<3){$("msg").textContent="Claude is busy, waiting a moment…";await wait(8000*(t+1));continue}err="Stopped: "+(e.message||"something went wrong")+".";return}}
   done++;$("msg").textContent=`${done} of ${n} repeats`;draw()}};
- await Promise.all([work(),work(),work()]);put("res",R);$("stop").hidden=true;$("run").disabled=$("again").disabled=false;
+ await Promise.all([work(),work(),work()]);put("res"+sfx(),R);$("stop").hidden=true;$("run").disabled=$("again").disabled=false;
  $("msg").textContent=err||F2.map(p=>{const t=R[p.q+p.a].t;return `“${p.q.slice(0,48)}…” correct ${t.p[0]} of ${t.p[1]} plain, ${t.h[0]} of ${t.h[1]} with the hint.`}).join(" ");draw()};
+$("ai").value=MODEL;$("ai").onchange=e=>{MODEL=e.target.value;put("model",MODEL);R=get("res"+sfx(),{});W=get("r3"+sfx(),V.map(()=>[0,0]));X=get("r4"+sfx(),{});who={};$("model").textContent="";draw()};
 $("round").onchange=e=>{round=+e.target.value;put("round",round);draw()};
 $("stop").onclick=()=>ctl?.abort();
 $("list").onclick=e=>{const d=e.target.dataset.d;if(d!=null){mine.splice(+d,1);put("mine",mine);draw()}};
