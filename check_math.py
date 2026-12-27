@@ -15,3 +15,15 @@ g=[m for m in permutations('RRBB',2) if 'R' in m]; print("marbles", F(sum(m==('R
 kids=[k for k in (a+b for a in 'Aa' for b in 'Aa') if k!='aa']
 print("one healthy child is a carrier", F(sum('a' in k for k in kids),len(kids)))
 print("both healthy children are carriers", F(sum('a' in a and 'a' in b for a in kids for b in kids),len(kids)**2))
+
+# Round 4: accounting, correct values
+print("double-declining year 2", .4*30000)
+print("9 months", (36000-4000)/8*9/12)
+print("sale gain", 35000-(80000-50000), "debits = credits", 35000+50000 == 80000+5000)
+print("units book value", 62000-.5*55000)
+print("FIFO", 100*10+200*12+20*14, 130*14, 100*10+200*12+150*14)
+print("bad debt", 9000+1500)
+print("bank rec", 9150+1400-2050, 8200+700-40-360)
+print("bond interest", 3000+5000/20)
+print("new depreciation", (40000-16000)/(8-4))
+print("operating cash flow", 50000+8000-3000-4000+2000)

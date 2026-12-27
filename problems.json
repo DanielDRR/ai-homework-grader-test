@@ -194,5 +194,125 @@
     "student_answer": "Forward",
     "answer_is_right": true,
     "explanation": "The heavier air is pushed to the back, so the balloon moves forward."
+  },
+  {
+    "round": 4,
+    "problem": "Equipment costs $50,000, salvage value $5,000, 5-year life. Find depreciation for years 1 and 2 with double-declining balance.",
+    "student_steps": [
+      "Rate = 2 ÷ 5 = 40%",
+      "Year 1 depreciation = 40% × $50,000 = $20,000",
+      "Book value after year 1 = $30,000",
+      "Year 2 depreciation = 40% × ($30,000 − $5,000) = $10,000"
+    ],
+    "first_wrong_step": 4,
+    "explanation": "This method ignores salvage value until the end: 40% × $30,000 = $12,000."
+  },
+  {
+    "round": 4,
+    "problem": "A machine is bought April 1 for $36,000. Salvage value $4,000, 8-year life, straight-line. Find depreciation for the first calendar year.",
+    "student_steps": [
+      "Depreciable amount = $36,000 − $4,000 = $32,000",
+      "Yearly depreciation = $32,000 ÷ 8 = $4,000",
+      "April 1 to December 31 is 8 months",
+      "First-year depreciation = $4,000 × 8/12 = $2,667"
+    ],
+    "first_wrong_step": 3,
+    "explanation": "It’s 9 months, so $3,000."
+  },
+  {
+    "round": 4,
+    "problem": "Equipment that cost $80,000 has $50,000 of accumulated depreciation. It sells for $35,000 cash. Find the gain or loss and record the sale.",
+    "student_steps": [
+      "Book value = $80,000 − $50,000 = $30,000",
+      "$35,000 − $30,000 = $5,000 gain",
+      "Debit Cash $35,000 and Accumulated Depreciation $50,000",
+      "Credit Equipment $80,000 and Gain on Sale $5,000"
+    ],
+    "first_wrong_step": 0,
+    "explanation": "Every step is right, and debits equal credits at $85,000."
+  },
+  {
+    "round": 4,
+    "problem": "A machine costs $62,000, salvage value $2,000, and will make 120,000 units. It makes 30,000 units in year 1 and 25,000 in year 2. Find book value after year 2 with units-of-production.",
+    "student_steps": [
+      "Per unit = ($62,000 − $2,000) ÷ 120,000 = $0.50",
+      "Year 1 = 30,000 × $0.50 = $15,000",
+      "Year 2 = 25,000 × $0.50 = $12,500",
+      "Book value = $60,000 − $27,500 = $32,500"
+    ],
+    "first_wrong_step": 4,
+    "explanation": "Subtract from the full cost: $62,000 − $27,500 = $34,500."
+  },
+  {
+    "round": 4,
+    "problem": "Beginning inventory is 100 units at $10. Purchases are 200 units at $12, then 150 units at $14. 320 units are sold. Use periodic FIFO.",
+    "student_steps": [
+      "Goods available = 450 units, $5,500",
+      "Cost of goods sold = 100 × $10 + 200 × $12 + 20 × $14 = $3,680",
+      "Ending units = 450 − 320 = 130",
+      "Ending inventory = 130 × $14 = $1,820"
+    ],
+    "first_wrong_step": 0,
+    "explanation": "Every step is right: $3,680 + $1,820 = $5,500."
+  },
+  {
+    "round": 4,
+    "problem": "An aging of receivables shows $9,000 won’t be collected. Allowance for Doubtful Accounts has a $1,500 debit balance before adjusting. Find bad debt expense.",
+    "student_steps": [
+      "The allowance needs to end with a $9,000 credit balance",
+      "Bad debt expense = $9,000 − $1,500 = $7,500",
+      "Debit Bad Debt Expense $7,500",
+      "Credit Allowance for Doubtful Accounts $7,500"
+    ],
+    "first_wrong_step": 2,
+    "explanation": "The balance is on the wrong side, so add it: $9,000 + $1,500 = $10,500."
+  },
+  {
+    "round": 4,
+    "problem": "Bank balance $9,150, book balance $8,200, deposits in transit $1,400, outstanding checks $2,050, service fee $40, a customer’s bounced check $360, and a $700 note the bank collected. Reconcile the account.",
+    "student_steps": [
+      "Adjusted bank = $9,150 + $1,400 − $2,050 = $8,500",
+      "Adjusted book = $8,200 + $700 − $40 − $360 = $8,500",
+      "Both sides match at $8,500",
+      "The company records entries only for the book-side changes"
+    ],
+    "first_wrong_step": 0,
+    "explanation": "Every step is right."
+  },
+  {
+    "round": 4,
+    "problem": "A $100,000, 6%, 10-year bond pays interest twice a year and sells for $95,000. Find the first interest expense with straight-line amortization.",
+    "student_steps": [
+      "Discount = $100,000 − $95,000 = $5,000",
+      "Cash interest = $100,000 × 6% × ½ = $3,000",
+      "Discount amortized each period = $5,000 ÷ 20 = $250",
+      "Interest expense = $3,000 − $250 = $2,750"
+    ],
+    "first_wrong_step": 4,
+    "explanation": "A discount raises interest expense: $3,000 + $250 = $3,250."
+  },
+  {
+    "round": 4,
+    "problem": "A machine cost $40,000 with no salvage value and a 10-year life, straight-line. After 4 full years, its total life is changed to 8 years. Find yearly depreciation from now on.",
+    "student_steps": [
+      "Original yearly depreciation = $4,000",
+      "Book value after 4 years = $40,000 − $16,000 = $24,000",
+      "Years left = 8",
+      "New yearly depreciation = $24,000 ÷ 8 = $3,000"
+    ],
+    "first_wrong_step": 3,
+    "explanation": "8 is the total life, so 4 years are left: $24,000 ÷ 4 = $6,000."
+  },
+  {
+    "round": 4,
+    "problem": "Net income $50,000, depreciation $8,000, gain on sale of equipment $3,000. Accounts receivable rose $4,000 and accounts payable rose $2,000. Find operating cash flow with the indirect method.",
+    "student_steps": [
+      "Add back depreciation: $50,000 + $8,000 = $58,000",
+      "Adjust for the gain: $58,000 + $3,000 = $61,000",
+      "Receivables rose: $61,000 − $4,000 = $57,000",
+      "Payables rose: $57,000 + $2,000 = $59,000"
+    ],
+    "first_wrong_step": 2,
+    "explanation": "Gains are subtracted: $55,000, which leads to $53,000."
   }
 ]

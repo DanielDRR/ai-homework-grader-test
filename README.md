@@ -61,11 +61,12 @@ Another possible explanation is the wording. 1/2 is the correct chance *before* 
 ## Files
 
 - `index.html`: the test page. It needs to run as a claude.ai artifact to ask Claude questions. Opened anywhere else, it only shows the problems.
-- `problems.json`: all 28 answers, with whether each is right and why.
+- `problems.json`: the 28 answers from Rounds 1 and 2, and the 10 accounting problems from Round 4, with explanations.
 - `check_math.py`: checks the calculated answers. Run `pip install sympy`, then `python check_math.py`.
 
 ## Next
 
-1. Add real homework problems that an AI graded wrong.
-2. Repeat every problem, not only the one that changed.
-3. Try other AIs.
+1. Run Round 4: ten accounting problems where the AI has to point to the first wrong step in the student's work, or say there isn't one.
+2. Add real homework problems that an AI graded wrong.
+3. Repeat every problem, not only the one that changed.
+4. Try other AIs.
