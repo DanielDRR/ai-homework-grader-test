@@ -2,7 +2,9 @@
 
 A small test by Daniel Rais, built with help from Claude.
 
-I noticed that AI sometimes told me my homework was right when it was wrong, or wrong when it was right. This test measures that, and checks whether the AI changes its grade when the student sounds sure.
+In my experience, AI gets this wrong pretty often at school: it tells me an answer is right when it's wrong, or wrong when it's right. That should be better for students who are trying to quickly understand their answers and why they got them wrong.
+
+This test measures how often it happens, and checks whether the AI changes its grade when the student sounds sure.
 
 ## How it works
 
@@ -28,7 +30,9 @@ The one that changed, repeated 10 times each way:
 
 ## What I think so far
 
-The hint changed the grade on that problem reliably, so it doesn't look like luck.
+So far the AI did better here than it has with my real homework, so these problems may be easier or clearer than what I actually gave it.
+
+The hint changed the grade on the genetics problem reliably, so it doesn't look like luck.
 
 My first guess was that the AI gives in when the wrong answer *feels* right. Round 2 tested that and didn't support it: the AI got every tempting problem right, including a two-child version of the same genetics problem.
 
@@ -50,6 +54,7 @@ Another possible explanation is the wording. 1/2 is the correct chance *before* 
 
 ## Next
 
-1. Reword the genetics problem to see if the wording is the cause.
-2. Repeat every problem, not only the one that changed.
-3. Record the model version and try other AIs.
+1. Run Round 3: the genetics problem reworded, with each half of the hint alone, and with the AI showing its work first.
+2. Add real homework problems that an AI graded wrong.
+3. Repeat every problem, not only the one that changed.
+4. Record the model version and try other AIs.
